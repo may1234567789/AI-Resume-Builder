@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   Design System — Minimal & Elegant
+   Warm cream backgrounds, deep ink, single ember accent.
+   All colors HSL.
+   ============================================= */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 38 30% 97%;          /* warm off-white */
+    --foreground: 222 30% 11%;         /* near-black ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 11%;
+
+    /* Brand */
+    --primary: 222 30% 11%;            /* ink */
+    --primary-foreground: 38 30% 97%;
+
+    /* Accent — warm ember */
+    --accent: 18 75% 52%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 18 80% 95%;
+
+    --secondary: 38 25% 92%;
+    --secondary-foreground: 222 30% 11%;
+
+    --muted: 38 20% 94%;
+    --muted-foreground: 222 15% 42%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 18% 88%;
+    --input: 35 18% 88%;
+    --ring: 18 75% 52%;
+
+    --radius: 0.625rem;
+
+    /* Gradients & shadows */
+    --gradient-warm: linear-gradient(135deg, hsl(38 60% 96%) 0%, hsl(28 70% 92%) 100%);
+    --gradient-ember: linear-gradient(135deg, hsl(18 75% 52%), hsl(8 80% 58%));
+    --shadow-soft: 0 1px 2px hsl(222 30% 11% / 0.04), 0 4px 16px hsl(222 30% 11% / 0.04);
+    --shadow-elegant: 0 8px 32px -8px hsl(222 30% 11% / 0.12);
+    --shadow-paper: 0 1px 0 hsl(35 18% 88%), 0 24px 48px -12px hsl(222 30% 11% / 0.18);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 38 30% 97%;
+    --sidebar-foreground: 222 30% 11%;
+    --sidebar-primary: 222 30% 11%;
+    --sidebar-primary-foreground: 38 30% 97%;
+    --sidebar-accent: 38 25% 92%;
+    --sidebar-accent-foreground: 222 30% 11%;
+    --sidebar-border: 35 18% 88%;
+    --sidebar-ring: 18 75% 52%;
+  }
+
+  .dark {
+    --background: 222 30% 8%;
+    --foreground: 38 30% 96%;
+    --card: 222 28% 11%;
+    --card-foreground: 38 30% 96%;
+    --popover: 222 28% 11%;
+    --popover-foreground: 38 30% 96%;
+    --primary: 38 30% 96%;
+    --primary-foreground: 222 30% 11%;
+    --accent: 18 80% 58%;
+    --accent-foreground: 222 30% 8%;
+    --accent-soft: 18 40% 18%;
+    --secondary: 222 24% 16%;
+    --secondary-foreground: 38 30% 96%;
+    --muted: 222 24% 14%;
+    --muted-foreground: 222 12% 65%;
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 18 80% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-feature-settings: "ss01", "cv11"; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-feature-settings: 'ss01';
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  .text-balance { text-wrap: balance; }
+  .bg-gradient-warm { background: var(--gradient-warm); }
+  .bg-gradient-ember { background: var(--gradient-ember); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-paper { box-shadow: var(--shadow-paper); }
+  .transition-smooth { transition: all 0.3s var(--transition-smooth); }
+}
+
+/* Print styles for resume PDF export */
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  @page { margin: 0.5in; size: letter; }
+}
